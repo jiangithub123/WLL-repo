@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d35">
+  <meta name="description" content="Work-Life-Legacy brings people together through meaningful employment, community experiences, and living cultural heritage.">
+  <title>Work-Life-Legacy — Meaningful work. Fulfilling lives. Shared heritage.</title>
+  <style>
+    :root {
+      --ink: #1d302b;
+      --pine: #173d35;
+      --pine-2: #28584c;
+      --moss: #78917b;
+      --sage: #dce5d8;
+      --paper: #f7f4ec;
+      --cream: #eee8da;
+      --sand: #dfd1b9;
+      --clay: #bb7054;
+      --gold: #d7b36c;
+      --white: #fffefa;
+      --muted: #68736d;
+      --line: rgba(29, 48, 43, .14);
+      --shadow: 0 18px 48px rgba(23, 61, 53, .11);
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--pine-2); font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 25px; height: 1px; background: var(--clay); display: inline-block; }
+    .display { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 0 21px; border: 1px solid transparent; border-radius: 3px; background: var(--pine); color: var(--white); font-size: .88rem; font-weight: 700; cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .btn:hover { background: var(--pine-2); transform: translateY(-2px); }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-quiet { background: transparent; color: var(--pine); border-color: rgba(23,61,53,.32); }
+    .btn-quiet:hover { background: var(--sage); color: var(--pine); border-color: var(--sage); }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--pine); font-size: .9rem; font-weight: 750; border-bottom: 1px solid rgba(23,61,53,.35); padding-bottom: 4px; }
+    .text-link svg { width: 15px; height: 15px; transition: transform .2s ease; }
+    .text-link:hover svg { transform: translateX(4px); }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(247,244,236,.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(29,48,43,.08); }
+    .nav-wrap { height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 228px; }
+    .brand-mark { width: 40px; height: 40px; border-radius: 50%; background: var(--pine); display: grid; place-items: center; color: var(--gold); }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.05; }
+    .brand-name small { display: block; margin-top: 5px; font-family: var(--sans); color: var(--muted); font-size: .57rem; letter-spacing: .17em; font-weight: 800; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 34px); }
+    .nav-links a:not(.btn) { color: #40514b; font-size: .83rem; font-weight: 650; transition: color .2s; }
+    .nav-links a:not(.btn):hover { color: var(--clay); }
+    .nav-cta { min-height: 43px; padding-inline: 17px; font-size: .8rem; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--pine); border-radius: 3px; cursor: pointer; }
+    .menu-toggle svg { width: 20px; height: 20px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 76px 0 86px; background: var(--paper); }
+    .hero::before { content: ''; position: absolute; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(120,145,123,.18); top: -300px; right: -120px; box-shadow: 0 0 0 48px rgba(120,145,123,.035), 0 0 0 96px rgba(120,145,123,.025); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.03fr .97fr; gap: 54px; align-items: center; }
+    .hero-copy { padding: 8px 0 22px; }
+    .hero h1 { max-width: 660px; margin: 24px 0 24px; font-size: clamp(3.6rem, 6.8vw, 6.45rem); color: var(--pine); }
+    .hero h1 em { color: var(--clay); font-style: italic; }
+    .hero-lead { max-width: 515px; color: #5d6a64; font-size: 1.1rem; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 31px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 36px; color: #77817b; font-size: .78rem; }
+    .hero-note::before { content: ''; width: 34px; height: 1px; background: var(--clay); }
+    .hero-art { position: relative; min-height: 490px; display: grid; place-items: center; }
+    .art-frame { position: relative; width: min(100%, 520px); height: 455px; overflow: hidden; border-radius: 46% 46% 4px 4px; background: #e3e8dc; box-shadow: var(--shadow); }
+    .art-frame::before { content: ''; position: absolute; width: 340px; height: 340px; border-radius: 50%; background: #d5b678; top: 35px; left: 50%; transform: translateX(-50%); opacity: .92; }
+    .art-frame::after { content: ''; position: absolute; width: 520px; height: 210px; left: -20px; bottom: -85px; border-radius: 50% 50% 0 0; background: #73907a; transform: rotate(-7deg); }
+    .art-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+    .art-label { position: absolute; z-index: 4; display: flex; align-items: center; gap: 9px; padding: 11px 14px; background: rgba(255,254,250,.93); box-shadow: 0 9px 25px rgba(29,48,43,.1); color: var(--pine); font-size: .76rem; font-weight: 800; letter-spacing: .02em; }
+    .art-label svg { width: 16px; height: 16px; color: var(--clay); }
+    .label-one { top: 80px; left: -22px; }
+    .label-two { top: 230px; right: -19px; }
+    .label-three { bottom: 39px; left: 18px; }
+    .hero-stamp { position: absolute; bottom: -2px; right: 12px; z-index: 5; width: 105px; height: 105px; display: grid; place-items: center; border-radius: 50%; background: var(--pine); color: var(--gold); border: 7px solid var(--paper); text-align: center; font-family: var(--serif); font-size: .92rem; line-height: 1.15; transform: rotate(9deg); }
+
+    /* Intro strip */
+    .values-strip { background: var(--pine); color: var(--white); padding: 24px 0; }
+    .values-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .value-item { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 5px 16px; border-right: 1px solid rgba(255,255,255,.18); }
+    .value-item:last-child { border: 0; }
+    .value-icon { color: var(--gold); display: grid; place-items: center; }
+    .value-icon svg { width: 23px; height: 23px; }
+    .value-item strong { display: block; font-family: var(--serif); font-size: 1.18rem; font-weight: 400; }
+    .value-item span { display: block; margin-top: 2px; color: #c4d0c8; font-size: .72rem; }
+
+    /* Sections */
+    section.section { padding: 108px 0; }
+    .section-head { max-width: 690px; margin-bottom: 48px; }
+    .section-head h2 { margin: 17px 0 18px; color: var(--pine); font-size: clamp(2.65rem, 4.5vw, 4.2rem); }
+    .section-head p { max-width: 610px; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+    .about-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 92px; align-items: start; }
+    .about-side { position: sticky; top: 120px; }
+    .about-side h2 { margin: 17px 0 19px; color: var(--pine); font-size: clamp(2.5rem, 4vw, 3.8rem); }
+    .about-side p { color: var(--muted); line-height: 1.85; }
+    .about-note { margin-top: 32px; padding: 21px 22px; background: var(--sage); border-left: 3px solid var(--clay); color: var(--pine); font-family: var(--serif); font-size: 1.15rem; line-height: 1.45; }
+    .about-content { padding-top: 8px; }
+    .about-content p { color: #596660; font-size: 1.05rem; line-height: 1.95; margin: 0 0 24px; }
+    .about-content p strong { color: var(--pine); font-weight: 750; }
+    .principles { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 34px; }
+    .principle { padding: 21px; border: 1px solid var(--line); background: rgba(255,254,250,.48); }
+    .principle .num { color: var(--clay); font-family: var(--serif); font-size: 1.55rem; }
+    .principle h3 { margin: 10px 0 6px; color: var(--pine); font-family: var(--serif); font-size: 1.2rem; font-weight: 400; }
+    .principle p { margin: 0; font-size: .82rem; line-height: 1.65; }
+
+    /* Programs */
+    .programs { background: #eeeadd; }
+    .program-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .program-card { position: relative; min-height: 570px; display: flex; flex-direction: column; overflow: hidden; background: var(--white); box-shadow: 0 12px 34px rgba(23,61,53,.06); }
+    .program-visual { position: relative; min-height: 245px; overflow: hidden; background: #dfe7dc; }
+    .program-card:nth-child(2) .program-visual { background: #eadcc9; }
+    .program-visual svg { position: absolute; width: 100%; height: 100%; inset: 0; }
+    .program-index { position: absolute; top: 20px; left: 22px; color: var(--pine); background: rgba(255,254,250,.86); padding: 7px 11px; font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+    .program-body { display: flex; flex-direction: column; align-items: flex-start; padding: 31px 34px 35px; flex: 1; }
+    .program-body h3 { margin: 0 0 13px; color: var(--pine); font-family: var(--serif); font-size: 2rem; font-weight: 400; line-height: 1.12; }
+    .program-body p { color: #68736d; font-size: .92rem; line-height: 1.8; margin: 0 0 19px; }
+    .program-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 23px; }
+    .tag { padding: 6px 10px; border-radius: 100px; background: #edf1e9; color: #50665a; font-size: .68rem; font-weight: 750; }
+    .program-body .text-link { margin-top: auto; }
+
+    /* How we connect */
+    .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .process-step { padding: 29px 25px 31px 0; position: relative; }
+    .process-step + .process-step { padding-left: 25px; border-left: 1px solid var(--line); }
+    .step-number { color: var(--clay); font-family: var(--serif); font-size: 1.8rem; }
+    .process-step h3 { margin: 12px 0 8px; color: var(--pine); font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
+    .process-step p { margin: 0; max-width: 230px; color: var(--muted); font-size: .83rem; line-height: 1.75; }
+
+    /* Culture */
+    .culture-section { background: var(--pine); color: var(--white); overflow: hidden; }
+    .culture-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 75px; align-items: center; }
+    .culture-copy .eyebrow { color: #d9c28f; }
+    .culture-copy h2 { margin: 18px 0 21px; color: var(--white); font-size: clamp(2.7rem,4.5vw,4.3rem); }
+    .culture-copy p { max-width: 530px; color: #c5d0ca; line-height: 1.9; }
+    .culture-copy .btn { margin-top: 20px; background: var(--gold); color: var(--pine); }
+    .culture-copy .btn:hover { background: #e6c985; }
+    .culture-art { position: relative; min-height: 430px; }
+    .culture-circle { position: absolute; width: 390px; height: 390px; top: 12px; left: 50%; transform: translateX(-50%); border-radius: 50%; background: #d7b36c; }
+    .culture-circle::before { content: ''; position: absolute; inset: 30px; border: 1px solid rgba(23,61,53,.28); border-radius: 50%; }
+    .culture-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .culture-caption { position: absolute; right: -8px; bottom: 30px; padding: 14px 18px; background: #fffefa; color: var(--pine); box-shadow: var(--shadow); font-family: var(--serif); font-size: 1.05rem; transform: rotate(-3deg); }
+
+    /* Invitation */
+    .invitation { padding: 92px 0; background: var(--sage); }
+    .invitation-inner { display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: center; }
+    .invitation h2 { margin: 12px 0 9px; color: var(--pine); font-size: clamp(2.25rem,4vw,3.4rem); }
+    .invitation p { margin: 0; max-width: 650px; color: #5d6d63; }
+    .invitation-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; }
+    .contact-intro h2 { margin: 17px 0 18px; color: var(--pine); font-size: clamp(2.8rem,4.5vw,4.1rem); }
+    .contact-intro p { color: var(--muted); line-height: 1.85; }
+    .contact-detail { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); color: #68736d; font-size: .84rem; }
+    .contact-detail strong { display: block; color: var(--pine); margin-bottom: 4px; }
+    .contact-panel { padding: 34px; background: var(--white); border: 1px solid rgba(29,48,43,.09); box-shadow: var(--shadow); }
+    .contact-panel h3 { margin: 0 0 8px; color: var(--pine); font-family: var(--serif); font-size: 1.75rem; font-weight: 400; }
+    .form-note { margin: 0 0 24px; color: #7a847d; font-size: .78rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #4a5b53; font-size: .75rem; font-weight: 800; letter-spacing: .03em; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid #d9ded6; border-radius: 2px; background: #fffefa; color: var(--ink); padding: 12px 13px; outline: none; transition: border .2s, box-shadow .2s; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--moss); box-shadow: 0 0 0 3px rgba(120,145,123,.14); }
+    .field textarea { min-height: 115px; resize: vertical; }
+    .contact-panel .btn { margin-top: 20px; width: 100%; }
+    .preview-message { display: none; margin-top: 14px; padding: 12px 14px; background: #edf3e8; color: var(--pine); font-size: .82rem; }
+    .preview-message.show { display: block; }
+    .hidden-field { display: none !important; }
+    .disclaimer { margin: 15px 0 0; color: #929a93; font-size: .69rem; line-height: 1.55; }
+
+    /* Footer */
+    .site-footer { background: #102e28; color: #e8ede6; padding: 53px 0 25px; }
+    .footer-top { display: grid; grid-template-columns: 1.3fr .7fr .7fr; gap: 55px; padding-bottom: 42px; }
+    .footer-brand .brand-name { color: var(--white); font-size: 1.45rem; }
+    .footer-brand .brand-name small { color: #aebeb4; }
+    .footer-brand p { max-width: 360px; margin: 18px 0 0; color: #aebeb4; font-size: .85rem; line-height: 1.8; }
+    .footer-col h4 { margin: 5px 0 16px; color: #d8bd83; font-size: .73rem; letter-spacing: .14em; text-transform: uppercase; }
+    .footer-col a { display: block; width: fit-content; margin: 10px 0; color: #d2dbd4; font-size: .84rem; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { padding-top: 21px; border-top: 1px solid rgba(255,255,255,.15); display: flex; justify-content: space-between; gap: 20px; color: #96a89e; font-size: .72rem; }
+    .footer-bottom span:last-child { text-align: right; }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 16px; }
+      .nav-links a:not(.btn) { font-size: .77rem; }
+      .hero-grid { gap: 22px; }
+      .hero h1 { font-size: clamp(3.3rem,7vw,5.6rem); }
+      .about-grid, .contact-grid { gap: 48px; }
+      .culture-grid { gap: 30px; }
+      .art-frame { height: 420px; }
+      .label-one { left: -5px; }
+      .label-two { right: -5px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(var(--max), calc(100% - 34px)); }
+      .nav-wrap { height: 70px; }
+      .brand { min-width: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 17px 22px 23px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 14px 25px rgba(23,61,53,.08); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a:not(.btn) { padding: 12px 0; border-bottom: 1px solid rgba(29,48,43,.08); font-size: .9rem; }
+      .nav-cta { margin-top: 14px; }
+      .hero { padding: 59px 0 63px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+      .hero-copy { padding: 0; }
+      .hero h1 { max-width: 600px; margin: 19px 0; font-size: clamp(3.4rem, 13.5vw, 5.25rem); }
+      .hero-lead { font-size: 1rem; }
+      .hero-art { min-height: 395px; margin-top: 7px; }
+      .art-frame { width: min(92%, 450px); height: 365px; }
+      .art-frame::before { width: 280px; height: 280px; }
+      .label-one { top: 53px; left: 0; }
+      .label-two { top: 192px; right: -2px; }
+      .label-three { bottom: 28px; left: 0; }
+      .hero-stamp { width: 86px; height: 86px; font-size: .78rem; }
+      .values-row { grid-template-columns: 1fr; gap: 0; }
+      .value-item { justify-content: flex-start; padding: 13px 5px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+      .value-item:last-child { border-bottom: 0; }
+      section.section { padding: 76px 0; }
+      .section-head { margin-bottom: 34px; }
+      .about-grid, .program-grid, .culture-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+      .about-side { position: static; }
+      .principles { gap: 10px; }
+      .principle { padding: 17px; }
+      .program-card { min-height: 0; }
+      .program-visual { min-height: 220px; }
+      .program-body { padding: 26px 24px 29px; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .process-step { padding: 23px 15px 23px 0; }
+      .process-step + .process-step { padding-left: 18px; }
+      .process-step:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+      .process-step:nth-child(4) { border-top: 1px solid var(--line); }
+      .culture-art { min-height: 350px; order: -1; }
+      .culture-circle { width: 320px; height: 320px; }
+      .culture-caption { right: 0; bottom: 11px; }
+      .invitation { padding: 66px 0; }
+      .invitation-inner { grid-template-columns: 1fr; }
+      .contact-panel { padding: 25px 20px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+      .footer-bottom span:last-child { text-align: left; }
+    }
+    @media (max-width: 460px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .art-label { font-size: .67rem; padding: 9px 10px; }
+      .art-frame { height: 330px; }
+      .hero-art { min-height: 360px; }
+      .principles { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step, .process-step + .process-step, .process-step:nth-child(3), .process-step:nth-child(4) { padding: 21px 0; border-left: 0; border-top: 1px solid var(--line); }
+      .process-step:first-child { border-top: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Work-Life-Legacy home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 18.5c3.2-4 5.8-6 8-6s4.8 2 8 6M5 10.2c2.3-2.3 4.6-3.4 7-3.4s4.7 1.1 7 3.4M12 3.5v17" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-name">Work-Life-Legacy<small>Opportunity · Community · Heritage</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="#about">Our story</a>
+        <a href="#programs">Our programs</a>
+        <a href="#culture">Community</a>
+        <a href="#involved">Get involved</a>
+        <a class="btn nav-cta" href="#contact">Connect with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">A more connected community</span>
+          <h1 class="display">Meaningful work.<br>Fulfilling <em>lives.</em><br>Shared heritage.</h1>
+          <p class="hero-lead">We bring people together around opportunity, culture, and the everyday experiences that give life meaning—helping work become a foundation for a better life and a stronger community.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#programs">Explore our programs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-quiet" href="#involved">Be part of the community</a>
+          </div>
+          <div class="hero-note">Building connections that help people and communities thrive.</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration representing people, work, and community">
+          <div class="art-frame">
+            <div class="art-frame-shape"></div>
+            <svg class="art-svg" viewBox="0 0 520 455" role="img" aria-hidden="true">
+              <path d="M0 335C83 290 141 303 211 330c82 31 180 16 309-43v168H0Z" fill="#9eb19a" opacity=".8"/>
+              <path d="M0 377c113-44 170-14 245 4 87 22 164-8 275-42v116H0Z" fill="#63836e"/>
+              <path d="M86 285V174l46-36 48 36v111Z" fill="#f7f4ec"/>
+              <path d="M72 177l60-48 62 48" fill="none" stroke="#28584c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="105" y="199" width="23" height="34" rx="2" fill="#d7b36c"/><rect x="145" y="199" width="23" height="34" rx="2" fill="#d7b36c"/>
+              <path d="M324 273V153h91v120" fill="#d9e2d5"/>
+              <path d="M310 154l59-47 60 47" fill="none" stroke="#28584c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+              <rect x="345" y="184" width="19" height="31" fill="#bb7054"/><rect x="376" y="184" width="19" height="31" fill="#bb7054"/>
+              <g transform="translate(205 186)">
+                <circle cx="40" cy="26" r="19" fill="#a9674e"/><path d="M21 23c2-20 34-28 42-3-11-4-25-5-42 3Z" fill="#263f37"/>
+                <path d="M12 123c0-42 9-66 28-66s29 24 29 66" fill="#bb7054"/><path d="M29 73l-24 33M55 73l24 34" stroke="#a9674e" stroke-width="12" stroke-linecap="round"/>
+                <path d="M26 121l-5 48M54 121l8 48" stroke="#31483e" stroke-width="13" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(270 219) scale(.82)">
+                <circle cx="40" cy="26" r="19" fill="#d8a77e"/><path d="M20 24c1-19 35-28 42-3-10-5-26-5-42 3Z" fill="#4b3e34"/>
+                <path d="M12 123c0-42 9-66 28-66s29 24 29 66" fill="#e6c77c"/><path d="M29 73l-25 33M55 73l24 34" stroke="#d8a77e" stroke-width="12" stroke-linecap="round"/>
+                <path d="M26 121l-5 48M54 121l8 48" stroke="#31483e" stroke-width="13" stroke-linecap="round"/>
+              </g>
+              <path d="M203 124c24-22 57-34 92-33" fill="none" stroke="#bb7054" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round"/>
+              <circle cx="297" cy="91" r="6" fill="#bb7054"/><circle cx="190" cy="137" r="5" fill="#d7b36c"/>
+              <path d="M237 88c-11-13-28-4-25 10 2 11 25 25 25 25s23-14 25-25c3-14-14-23-25-10Z" fill="#bb7054" opacity=".92"/>
+              <path d="M45 78c16-11 30-11 45 0M430 90c16-11 30-11 45 0" fill="none" stroke="#78917b" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="54" cy="94" r="3" fill="#78917b"/><circle cx="439" cy="106" r="3" fill="#78917b"/>
+            </svg>
+          </div>
+          <div class="art-label label-one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V8l8-4 8 4v11M8 19v-6h8v6" stroke-linecap="round" stroke-linejoin="round"/></svg>Meaningful opportunity</div>
+          <div class="art-label label-two"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M15 15c3.5-.4 6 1.4 6 4" stroke-linecap="round"/></svg>Human connection</div>
+          <div class="art-label label-three"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s8-4.5 8-11a4.5 4.5 0 0 0-8-2.8A4.5 4.5 0 0 0 4 10c0 6.5 8 11 8 11Z" stroke-linejoin="round"/></svg>Living heritage</div>
+          <div class="hero-stamp">People<br>make a<br>community</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="values-strip">
+      <div class="container values-row">
+        <div class="value-item"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Opportunity</strong><span>Clearer paths to meaningful work</span></div></div>
+        <div class="value-item"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.5-4 2.4-6 5.5-6s5 2 5.5 6M14 15c3.5-.5 6.5 1.4 7 5" stroke-linecap="round"/></svg></span><div><strong>Community</strong><span>Stronger bonds through shared experiences</span></div></div>
+        <div class="value-item"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s8-4.5 8-11a4.5 4.5 0 0 0-8-2.8A4.5 4.5 0 0 0 4 10c0 6.5 8 11 8 11Z" stroke-linejoin="round"/></svg></span><div><strong>Heritage</strong><span>Culture carried forward, together</span></div></div>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-side">
+          <span class="eyebrow">Our story</span>
+          <h2 class="display">A better life is built <em>together.</em></h2>
+          <p>Work is more than a job. Culture is more than a celebration. Both are part of how people find purpose, build relationships, and contribute to the places they call home.</p>
+          <div class="about-note">“Help people find opportunity. Make room for belonging. Keep meaningful traditions alive.”</div>
+        </div>
+        <div class="about-content">
+          <p><strong>Work-Life-Legacy</strong> is built around a simple belief: people and communities thrive when opportunity is easier to find and human connections have room to grow.</p>
+          <p>We aim to make employment information more accessible and transparent, helping workers and employers communicate clearly and discover better matches. We also create opportunities for people to come together around cultural traditions, local places, shared work, and everyday life.</p>
+          <p>Through gatherings, conversations, documentation, and community participation, we hope to carry forward the experiences and values that connect generations—while making space for new ones.</p>
+          <div class="principles">
+            <div class="principle"><span class="num">01</span><h3>People first</h3><p>Respect each person's dignity, experience, and potential.</p></div>
+            <div class="principle"><span class="num">02</span><h3>Open connections</h3><p>Make information easier to access and conversations easier to begin.</p></div>
+            <div class="principle"><span class="num">03</span><h3>Shared experiences</h3><p>Bring people together across backgrounds, generations, and roles.</p></div>
+            <div class="principle"><span class="num">04</span><h3>Living heritage</h3><p>Value culture as something people practice, share, and renew.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section programs" id="programs">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What we do</span>
+          <h2 class="display">Two ways to bring people closer.</h2>
+          <p>Our work connects the practical foundations of a good life with the cultural experiences that make life meaningful.</p>
+        </div>
+        <div class="program-grid">
+          <article class="program-card">
+            <div class="program-visual">
+              <span class="program-index">PROGRAM 01 · OPPORTUNITY</span>
+              <svg viewBox="0 0 560 245" role="img" aria-label="Illustration of a bridge connecting people and workplaces">
+                <circle cx="435" cy="51" r="29" fill="#d7b36c" opacity=".9"/>
+                <path d="M0 197c89-33 142-16 211 2 85 23 183-1 349-40v86H0Z" fill="#b4c7b0"/>
+                <path d="M0 217c101-30 180-12 252 0 110 18 186-4 308-31v59H0Z" fill="#78917b"/>
+                <path d="M48 170c86-93 165-93 245 0s141 93 218 0" stroke="#28584c" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <path d="M48 170v35M293 170v49M511 170v35" stroke="#28584c" stroke-width="7" stroke-linecap="round"/>
+                <path d="M58 169h443" stroke="#d7b36c" stroke-width="5" stroke-linecap="round"/>
+                <g fill="#bb7054"><circle cx="118" cy="127" r="13"/><circle cx="202" cy="125" r="13"/><circle cx="365" cy="126" r="13"/><circle cx="447" cy="126" r="13"/></g>
+                <g stroke="#28584c" stroke-width="10" stroke-linecap="round"><path d="M118 144v33m-11-20-13 15m24-15 13 15M202 142v35m-11-20-13 15m24-15 13 15M365 143v34m-11-20-13 15m24-15 13 15M447 143v34m-11-20-13 15m24-15 13 15"/></g>
+                <path d="M93 52h116v46H93z" fill="#fffefa" opacity=".95"/><path d="M110 68h80M110 81h54" stroke="#78917b" stroke-width="5" stroke-linecap="round"/>
+                <path d="M355 55h118v47H355z" fill="#fffefa" opacity=".95"/><path d="M373 71h82M373 84h59" stroke="#78917b" stroke-width="5" stroke-linecap="round"/>
+                <path d="M220 76c35-27 83-27 119 0" stroke="#bb7054" stroke-width="3" stroke-dasharray="4 8" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="program-body">
+              <h3>Employment Opportunity &amp; Work-Life Development</h3>
+              <p>We help workers and employers find one another through clearer information, open communication, and practical connections. From online opportunity sharing to in-person conversations, the goal is a more transparent employment landscape and better-informed matches.</p>
+              <div class="program-tags"><span class="tag">Employment information</span><span class="tag">Worker–employer connection</span><span class="tag">Communication</span><span class="tag">Work-life resources</span></div>
+              <a class="text-link" href="#contact">Connect about employment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+          <article class="program-card">
+            <div class="program-visual">
+              <span class="program-index">PROGRAM 02 · BELONGING</span>
+              <svg viewBox="0 0 560 245" role="img" aria-label="Illustration of a shared community festival gathering">
+                <circle cx="280" cy="122" r="102" fill="#d7b36c" opacity=".55"/>
+                <path d="M0 192c100-24 166-8 237 10 86 22 188-1 323-37v80H0Z" fill="#c6a98a"/>
+                <path d="M0 220c111-24 176-12 263 0 101 14 197-6 297-24v49H0Z" fill="#a9785e"/>
+                <path d="M122 57h316" stroke="#28584c" stroke-width="3" stroke-linecap="round"/>
+                <path d="M145 57l20 37 20-37 20 37 20-37 20 37 20-37 20 37 20-37 20 37 20-37 20 37 20-37 20 37 20-37" fill="#bb7054"/>
+                <g><circle cx="174" cy="129" r="15" fill="#a9674e"/><path d="M150 191c0-34 8-49 24-49s24 15 24 49" fill="#28584c"/><path d="M160 159l-22 20m52-20 20 19" stroke="#a9674e" stroke-width="10" stroke-linecap="round"/></g>
+                <g><circle cx="270" cy="117" r="17" fill="#d8a77e"/><path d="M243 190c0-40 9-58 27-58s27 18 27 58" fill="#bb7054"/><path d="M254 158l-22 21m51-21 22 20" stroke="#d8a77e" stroke-width="11" stroke-linecap="round"/></g>
+                <g><circle cx="376" cy="131" r="15" fill="#e0b38f"/><path d="M352 192c0-35 8-50 24-50s24 15 24 50" fill="#78917b"/><path d="M361 160l-20 19m50-19 20 19" stroke="#e0b38f" stroke-width="10" stroke-linecap="round"/></g>
+                <path d="M83 92c18-22 35-22 53 0M424 93c18-22 35-22 53 0" stroke="#78917b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <circle cx="108" cy="84" r="5" fill="#d7b36c"/><circle cx="450" cy="85" r="5" fill="#d7b36c"/>
+                <path d="M250 35c-10-12-26-4-23 9 2 10 23 22 23 22s21-12 23-22c3-13-13-21-23-9Z" fill="#bb7054"/>
+              </svg>
+            </div>
+            <div class="program-body">
+              <h3>Cultural Heritage &amp; Community Experiences</h3>
+              <p>We bring people together through cultural festivals, shared traditions, community gatherings, local visits, and stories from everyday life. We begin with small groups and grow outward—creating experiences where people can meet, participate, and learn from one another.</p>
+              <div class="program-tags"><span class="tag">Seasonal celebrations</span><span class="tag">Community gatherings</span><span class="tag">Cultural experiences</span><span class="tag">Stories &amp; documentation</span></div>
+              <a class="text-link" href="#culture">Discover community life <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="connection-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How we connect</span>
+          <h2 class="display" id="connection-title">Good things begin with a conversation.</h2>
+          <p>Whether it is a work opportunity or a community gathering, we believe connection grows when people can share what they know, ask questions, and take part.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-step"><span class="step-number">01</span><h3>Listen</h3><p>Understand people's experiences, needs, interests, and aspirations.</p></div>
+          <div class="process-step"><span class="step-number">02</span><h3>Share</h3><p>Make relevant information, opportunities, and cultural experiences easier to discover.</p></div>
+          <div class="process-step"><span class="step-number">03</span><h3>Connect</h3><p>Create welcoming ways for workers, employers, and communities to meet.</p></div>
+          <div class="process-step"><span class="step-number">04</span><h3>Carry forward</h3><p>Keep useful knowledge, relationships, and traditions alive through participation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section culture-section" id="culture">
+      <div class="container culture-grid">
+        <div class="culture-copy">
+          <span class="eyebrow">Culture is lived together</span>
+          <h2 class="display">More than a date on the calendar.</h2>
+          <p>From Thanksgiving to Chinese New Year and other meaningful occasions, traditions become richer when people share them. We envision welcoming gatherings, cultural activities, visits, conversations, and stories that help neighbors and coworkers become a community.</p>
+          <p>Some experiences may begin with a small group of employers, workers, or volunteers. Over time, we hope to open more doors for families and the wider public to take part.</p>
+          <a class="btn" href="#contact">Take part in a gathering <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="culture-art" aria-hidden="true">
+          <div class="culture-circle"></div>
+          <svg viewBox="0 0 500 430">
+            <path d="M45 322c92-33 142-13 215 1 76 15 141-8 202-35v142H45Z" fill="#78917b"/>
+            <path d="M88 255h326v72H88z" fill="#fffefa"/><path d="M72 255l178-95 178 95" fill="#bb7054" stroke="#173d35" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M116 277h270" stroke="#d7b36c" stroke-width="6" stroke-linecap="round"/>
+            <path d="M145 255v72m70-72v72m70-72v72m70-72v72" stroke="#d8e0d3" stroke-width="5"/>
+            <g transform="translate(130 148)"><circle cx="22" cy="17" r="16" fill="#a9674e"/><path d="M1 91c0-33 7-52 21-52s21 19 21 52" fill="#173d35"/><path d="M9 57L-7 75m47-18 18 17" stroke="#a9674e" stroke-width="10" stroke-linecap="round"/></g>
+            <g transform="translate(218 128)"><circle cx="22" cy="17" r="16" fill="#e0b38f"/><path d="M1 91c0-33 7-52 21-52s21 19 21 52" fill="#d7b36c"/><path d="M9 57L-7 75m47-18 18 17" stroke="#e0b38f" stroke-width="10" stroke-linecap="round"/></g>
+            <g transform="translate(306 148)"><circle cx="22" cy="17" r="16" fill="#d8a77e"/><path d="M1 91c0-33 7-52 21-52s21 19 21 52" fill="#bb7054"/><path d="M9 57L-7 75m47-18 18 17" stroke="#d8a77e" stroke-width="10" stroke-linecap="round"/></g>
+            <path d="M230 66c-10-13-27-4-24 10 2 11 24 23 24 23s22-12 24-23c3-14-14-23-24-10Z" fill="#bb7054"/>
+            <path d="M55 120c16-20 31-20 47 0m285-1c16-20 31-20 47 0" fill="none" stroke="#173d35" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="79" cy="112" r="5" fill="#d7b36c"/><circle cx="410" cy="112" r="5" fill="#d7b36c"/>
+            <path d="M65 328h370" stroke="#173d35" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <div class="culture-caption">Traditions shared. Connections renewed.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="invitation" id="involved">
+      <div class="container invitation-inner">
+        <div>
+          <span class="eyebrow">There is a place for you</span>
+          <h2 class="display">A community is made by the people who take part.</h2>
+          <p>Whether you are looking for work, offering an opportunity, sharing a tradition, or simply hoping to contribute, we welcome your interest.</p>
+        </div>
+        <div class="invitation-actions">
+          <a class="btn" href="#contact">Get involved</a>
+          <a class="btn btn-quiet" href="#contact">Partner with us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-intro">
+          <span class="eyebrow">Start a conversation</span>
+          <h2 class="display">Let's make a connection.</h2>
+          <p>Tell us what brings you here. We welcome inquiries from workers, employers, community members, volunteers, and potential partners.</p>
+            <div class="contact-detail">
+              <strong>Mailing Address</strong>
+              <span>
+                1200 E California Blvd, MC 101-10<br>
+                Pasadena, CA 91125<br>
+                United States
+              </span>
+            </div>
+        
+        
+        </div>
+        <div class="contact-panel">
+          <h3>Tell us a little about yourself</h3>
+          <p class="form-note">A simple way to let us know how you would like to connect.</p>
+          <form name="contact" id="contactForm" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
+            <div class="hidden-field" aria-hidden="true"><label>Leave this field blank: <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+            <div class="form-grid">
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Name" required></div>
+              <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+              <div class="field full"><label for="role">I am interested as a...</label><select id="role" name="role" required><option value="" disabled selected>Please choose one</option><option>Worker or job seeker</option><option>Employer</option><option>Volunteer</option><option>Community member</option><option>Potential partner or supporter</option><option>Other</option></select></div>
+              <div class="field full"><label for="message">How would you like to connect?</label><textarea id="message" name="message" placeholder="Share a little about your interest..."></textarea></div>
+            </div>
+            <button class="btn" type="submit">Send an expression of interest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+            <p class="disclaimer">For general inquiries only. Please do not include sensitive personal or financial information.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18.5c3.2-4 5.8-6 8-6s4.8 2 8 6M5 10.2c2.3-2.3 4.6-3.4 7-3.4s4.7 1.1 7 3.4M12 3.5v17" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg></span>
+            <span class="brand-name">Work-Life-Legacy<small>Opportunity · Community · Heritage</small></span>
+          </a>
+          <p>Meaningful work. Fulfilling lives. Shared heritage. We believe a better future is built through opportunity and human connection.</p>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><a href="#about">Our story</a><a href="#programs">Our programs</a><a href="#culture">Community experiences</a><a href="#involved">Get involved</a></div>
+        <div class="footer-col"><h4>Connect</h4><a href="#contact">Workers &amp; job seekers</a><a href="#contact">Employers</a><a href="#contact">Volunteers &amp; partners</a><a href="#contact">General inquiries</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Work-Life-Legacy. All rights reserved.</span><span>Built around opportunity, community, and the value of shared human experience.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('mainNav');
+      toggle.addEventListener('click', function () {
+        const open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation');
+        });
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }());
+  </script>
+</body>
+</html>
